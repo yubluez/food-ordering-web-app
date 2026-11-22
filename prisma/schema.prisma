@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model category_019_tb {
+  id          Int       @id @default(autoincrement())
+  create_time DateTime? @db.DateTime(0)
+  name        String?   @db.VarChar(255)
+
+  foods food_019_tb[]
+}
+
+model food_019_tb {
+  id          Int       @id @default(autoincrement())
+  create_time DateTime? @db.DateTime(0)
+  name        String    @db.VarChar(255)
+  category_id Int
+  price       Decimal   @db.Decimal(10, 2)
+  image_url   String?   @db.VarChar(255)
+
+  category    category_019_tb      @relation(fields: [category_id], references: [id], onUpdate: Restrict, map: "food_019_tb_ibfk_1")
+  order_items order_items_019_tb[]
+
+  @@index([category_id], map: "category_id")
+}
+
+model order_019_tb {
+  id            Int                 @id @default(autoincrement())
+  create_time   DateTime?           @db.DateTime(0)
+  name          String?             @db.VarChar(255)
+  customer_name String              @db.VarChar(255)
+  total         Decimal             @db.Decimal(10, 2)
+  status        order_019_tb_status @default(pending)
+
+  items order_items_019_tb[]
+}
+
+model order_items_019_tb {
+  id          Int       @id @default(autoincrement())
+  create_time DateTime? @db.DateTime(0)
+  name        String    @db.VarChar(255)
+  order_id    Int
+  food_id     Int
+  quantity    Int
+  unit_price  Decimal   @db.Decimal(10, 2)
+
+  order order_019_tb @relation(fields: [order_id], references: [id], onUpdate: Restrict, map: "order_items_019_tb_ibfk_1")
+  food  food_019_tb  @relation(fields: [food_id], references: [id], onUpdate: Restrict, map: "order_items_019_tb_ibfk_2")
+
+  @@index([food_id], map: "food_id")
+  @@index([order_id], map: "order_id")
+}
+
+enum order_019_tb_status {
+  pending
+  preparing
+  ready
+  completed
+}
