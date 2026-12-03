@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { Prompt } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+
+const prompt = Prompt({
+  subsets: ["thai"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+});
 
 export const metadata: Metadata = {
   title: "ครัวตามสั่ง - Food Ordering Web Application",
@@ -20,11 +26,11 @@ export default function RootLayout({
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <Link
               href="/"
-              className="flex items-center gap-2.5 font-extrabold text-xl sm:text-2xl text-amber-600 hover:text-amber-700 transition-colors"
+              className="flex items-center gap-2.5 font-extrabold text-xl sm:text-2xl text-red-800 hover:text-red-700 transition-colors"
             >
               <span className="text-2xl">🍲</span>
               <span>ครัวตามสั่ง</span>
-              <span className="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full border border-amber-200">
+              <span className="text-xs bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded-full border border-red-200">
                 019
               </span>
             </Link>
@@ -32,19 +38,19 @@ export default function RootLayout({
             <nav className="flex items-center gap-1 sm:gap-2">
               <Link
                 href="/"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-stone-700 hover:text-amber-600 hover:bg-stone-100 transition"
+                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-stone-700 hover:text-red-700 hover:bg-stone-100 transition"
               >
                 เมนูอาหาร
               </Link>
               <Link
                 href="/track"
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-stone-700 hover:text-amber-600 hover:bg-stone-100 transition"
+                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-stone-700 hover:text-red-700 hover:bg-stone-100 transition"
               >
                 ติดตามออเดอร์
               </Link>
               <Link
                 href="/vendor"
-                className="ml-1 sm:ml-2 px-3.5 py-1.5 rounded-lg text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 shadow-xs transition"
+                className="ml-1 sm:ml-2 px-3.5 py-1.5 rounded-lg text-sm font-bold bg-red-800 text-white hover:bg-red-700 shadow-xs transition"
               >
                 แดชบอร์ดร้านค้า
               </Link>

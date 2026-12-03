@@ -152,7 +152,10 @@ export default function VendorDashboardPage() {
   }, [isAuthenticated, currentFilter, autoRefresh, refreshTrigger]);
 
   // ฟังก์ชันเปลี่ยนสถานะตาม Workflow: Pending -> Preparing -> Ready -> Completed
-  async function handleAdvanceStatus(orderId: number, currentStatus: OrderStatus) {
+  async function handleAdvanceStatus(
+    orderId: number,
+    currentStatus: OrderStatus,
+  ) {
     const nextStatus = nextStatusMap[currentStatus];
     if (!nextStatus) return;
 
@@ -192,10 +195,10 @@ export default function VendorDashboardPage() {
         <div className="bg-white rounded-3xl border border-stone-200 p-8 shadow-sm space-y-6">
           <div className="text-center space-y-2">
             <span className="text-4xl block">🔒</span>
-            <span className="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full inline-block">
+            <span className="text-xs font-bold px-2.5 py-1 bg-red-100 text-red-800 rounded-full inline-block">
               เฉพาะแม่ค้า / ร้านค้า
             </span>
-            <h1 className="text-2xl font-black text-stone-900 mt-2">
+            <h1 className="text-2xl font-black font-bold text-stone-900 mt-2">
               เข้าสู่แดชบอร์ดร้านค้า
             </h1>
             <p className="text-xs text-stone-500">
@@ -205,7 +208,10 @@ export default function VendorDashboardPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor="vendorPassword" className="block text-xs font-bold text-stone-700">
+              <label
+                htmlFor="vendorPassword"
+                className="block text-xs font-bold text-stone-700"
+              >
                 รหัสผ่านร้านค้า
               </label>
               <input
@@ -216,7 +222,7 @@ export default function VendorDashboardPage() {
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
                 placeholder="กรอกรหัสผ่านร้านค้า"
-                className="w-full px-4 py-3 rounded-2xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm font-medium"
+                className="w-full px-4 py-3 rounded-2xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-stone-700 focus:border-stone-700 text-sm font-medium"
               />
             </div>
 
@@ -229,14 +235,17 @@ export default function VendorDashboardPage() {
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full py-3.5 px-4 rounded-2xl font-black text-white bg-amber-600 hover:bg-amber-700 transition shadow-md shadow-amber-600/30 text-sm disabled:opacity-50"
+              className="w-full py-3.5 px-4 rounded-2xl font-black font-semibold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-600/30 text-sm disabled:opacity-50"
             >
               {loggingIn ? "กำลังตรวจสอบ..." : "เข้าสู่ระบบร้านค้า"}
             </button>
           </form>
 
           <div className="text-center pt-2">
-            <Link href="/" className="text-xs font-semibold text-stone-500 hover:text-amber-600">
+            <Link
+              href="/"
+              className="text-xs font-semibold text-stone-500 hover:text-stone-700"
+            >
               ← กลับไปหน้าเลือกเมนูอาหาร
             </Link>
           </div>
@@ -251,14 +260,15 @@ export default function VendorDashboardPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white rounded-3xl border border-stone-200 p-6 shadow-xs">
         <div>
-          <span className="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">
+          <span className="text-xs font-bold px-2.5 py-1 bg-red-100 text-red-800 rounded-full">
             สำหรับร้านค้า / แม่ค้า
           </span>
           <h1 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
             แดชบอร์ดจัดการออเดอร์
           </h1>
           <p className="text-sm text-stone-500">
-            ระบบจัดลำดับและเปลี่ยนสถานะอาหารตามขั้นตอน (Pending → Preparing → Ready → Completed)
+            ระบบจัดลำดับและเปลี่ยนสถานะอาหารตามขั้นตอน (Pending → Preparing →
+            Ready → Completed)
           </p>
         </div>
 
@@ -279,7 +289,7 @@ export default function VendorDashboardPage() {
               type="checkbox"
               checked={autoRefresh}
               onChange={(e) => setAutoRefresh(e.target.checked)}
-              className="accent-amber-600 rounded"
+              className="accent-red-700 rounded"
             />
             <span>อัปเดตอัตโนมัติ (6s)</span>
           </label>
@@ -320,7 +330,11 @@ export default function VendorDashboardPage() {
           }`}
         >
           <p className="text-xs font-semibold opacity-80">1. รอดำเนินการ</p>
-          <p className="text-2xl sm:text-3xl font-black mt-1 text-amber-600 group-hover:text-amber-700">
+          <p
+            className={`text-2xl sm:text-3xl font-black mt-1 ${
+              currentFilter === "pending" ? "text-white" : "text-amber-600"
+            }`}
+          >
             {counts.pending}
           </p>
         </button>
@@ -336,7 +350,11 @@ export default function VendorDashboardPage() {
           }`}
         >
           <p className="text-xs font-semibold opacity-80">2. กำลังทำอาหาร</p>
-          <p className="text-2xl sm:text-3xl font-black mt-1 text-blue-600">
+          <p
+            className={`text-2xl sm:text-3xl font-black mt-1 ${
+              currentFilter === "preparing" ? "text-white" : "text-blue-600"
+            }`}
+          >
             {counts.preparing}
           </p>
         </button>
@@ -352,7 +370,11 @@ export default function VendorDashboardPage() {
           }`}
         >
           <p className="text-xs font-semibold opacity-80">3. พร้อมรับอาหาร</p>
-          <p className="text-2xl sm:text-3xl font-black mt-1 text-emerald-600">
+          <p
+            className={`text-2xl sm:text-3xl font-black mt-1 ${
+              currentFilter === "ready" ? "text-white" : "text-emerald-600"
+            }`}
+          >
             {counts.ready}
           </p>
         </button>
@@ -368,7 +390,11 @@ export default function VendorDashboardPage() {
           }`}
         >
           <p className="text-xs font-semibold opacity-80">4. ส่งมอบแล้ว</p>
-          <p className="text-2xl sm:text-3xl font-black mt-1 text-stone-600">
+          <p
+            className={`text-2xl sm:text-3xl font-black mt-1 ${
+              currentFilter === "completed" ? "text-white" : "text-stone-600"
+            }`}
+          >
             {counts.completed}
           </p>
         </button>
@@ -392,14 +418,20 @@ export default function VendorDashboardPage() {
 
         {loading ? (
           <div className="bg-white p-16 rounded-3xl border border-stone-200 text-center space-y-3">
-            <div className="w-8 h-8 border-4 border-amber-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-            <p className="text-sm font-semibold text-stone-500">กำลังโหลดรายการออเดอร์...</p>
+            <div className="w-8 h-8 border-4 border-red-700 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p className="text-sm font-semibold text-stone-500">
+              กำลังโหลดรายการออเดอร์...
+            </p>
           </div>
         ) : orders.length === 0 ? (
           <div className="bg-white p-16 rounded-3xl border border-stone-200 text-center space-y-2 text-stone-400">
             <span className="text-5xl block">📋</span>
-            <p className="text-base font-bold text-stone-600">ไม่มีออเดอร์ในสถานะนี้</p>
-            <p className="text-xs">เมื่อมีลูกค้าสั่งอาหาร ออเดอร์จะปรากฏขึ้นที่นี่โดยอัตโนมัติ</p>
+            <p className="text-base font-bold text-stone-600">
+              ไม่มีออเดอร์ในสถานะนี้
+            </p>
+            <p className="text-xs">
+              เมื่อมีลูกค้าสั่งอาหาร ออเดอร์จะปรากฏขึ้นที่นี่โดยอัตโนมัติ
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -414,8 +446,8 @@ export default function VendorDashboardPage() {
                     order.status === "ready"
                       ? "border-emerald-300 ring-2 ring-emerald-100"
                       : order.status === "preparing"
-                      ? "border-blue-200"
-                      : "border-stone-200"
+                        ? "border-blue-200"
+                        : "border-stone-200"
                   }`}
                 >
                   <div className="space-y-4">
@@ -441,10 +473,13 @@ export default function VendorDashboardPage() {
 
                       <span className="text-xs text-stone-400">
                         {order.createTime
-                          ? new Date(order.createTime).toLocaleTimeString("th-TH", {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })
+                          ? new Date(order.createTime).toLocaleTimeString(
+                              "th-TH",
+                              {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              },
+                            )
                           : "-"}
                       </span>
                     </div>
@@ -461,7 +496,10 @@ export default function VendorDashboardPage() {
                             className="pt-1 first:pt-0 flex items-center justify-between font-medium text-stone-800"
                           >
                             <span>
-                              {item.name} <strong className="text-amber-700">×{item.quantity}</strong>
+                              {item.name}{" "}
+                              <strong className="text-red-700">
+                                ×{item.quantity}
+                              </strong>
                             </span>
                             <span className="font-semibold text-stone-600">
                               {formatMoney(item.subtotal)}
@@ -473,7 +511,9 @@ export default function VendorDashboardPage() {
 
                     {/* Total Price */}
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-xs font-bold text-stone-500">ยอดรวมทั้งสิ้น</span>
+                      <span className="text-xs font-bold text-stone-500">
+                        ยอดรวมทั้งสิ้น
+                      </span>
                       <span className="text-lg font-black text-stone-900">
                         {formatMoney(order.total)}
                       </span>
@@ -486,13 +526,15 @@ export default function VendorDashboardPage() {
                       <button
                         type="button"
                         disabled={isUpdating}
-                        onClick={() => handleAdvanceStatus(order.id, order.status)}
-                        className={`w-full py-3 px-4 rounded-xl font-black text-sm text-white transition shadow-sm active:scale-98 flex items-center justify-center gap-2 ${
+                        onClick={() =>
+                          handleAdvanceStatus(order.id, order.status)
+                        }
+                        className={`w-full py-3 px-4 rounded-xl font-black font-bold text-sm text-white transition shadow-sm active:scale-98 flex items-center justify-center gap-2 ${
                           order.status === "pending"
                             ? "bg-blue-600 hover:bg-blue-700"
                             : order.status === "preparing"
-                            ? "bg-emerald-600 hover:bg-emerald-700"
-                            : "bg-stone-800 hover:bg-stone-900"
+                              ? "bg-emerald-600 hover:bg-emerald-700"
+                              : "bg-stone-800 hover:bg-stone-900"
                         } disabled:opacity-50`}
                       >
                         {isUpdating ? (

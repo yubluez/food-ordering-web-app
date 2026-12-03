@@ -197,7 +197,7 @@ export default function CustomerMenuPage() {
       }
 
       alert(`🎉 สั่งอาหารสำเร็จ!\nหมายเลขออเดอร์ของคุณคือ: #${data.orderId}\nกรุณารอสักครู่เพื่อติดตามสถานะอาหาร`);
-      
+
       // ล้างตะกร้าและนำทางไปยังหน้าติดตามสถานะ
       setCart({});
       setCustomerName("");
@@ -214,7 +214,7 @@ export default function CustomerMenuPage() {
   function renderFoodImage(food: Food) {
     const src = food.imageUrl || `/images/${food.name.replace(/\s+/g, "")}.png`;
     return (
-      <div className="relative w-full aspect-16/10 bg-amber-50 flex items-center justify-center overflow-hidden">
+      <div className="relative w-full aspect-16/10 bg-red-50 flex items-center justify-center overflow-hidden">
         {food.imageUrl ? (
           <Image
             src={src}
@@ -236,7 +236,7 @@ export default function CustomerMenuPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3 text-stone-600">
-        <div className="w-10 h-10 border-4 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-4 border-red-700 border-t-transparent rounded-full animate-spin"></div>
         <p className="font-semibold text-base">กำลังโหลดเมนูอาหาร...</p>
       </div>
     );
@@ -260,16 +260,16 @@ export default function CustomerMenuPage() {
   return (
     <div className="space-y-8">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-r from-amber-600 via-orange-600 to-red-600 text-white p-6 sm:p-10 shadow-lg">
+      <section className="relative overflow-hidden rounded-3xl bg-linear-to-r from-red-900 via-red-700 to-red-700 text-white p-6 sm:p-10 shadow-lg">
         <div className="max-w-xl space-y-2">
-          <span className="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold tracking-wide uppercase">
+          <span className="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold tracking-wide uppercase">
             สั่งออนไลน์ · รับที่ร้านสะดวกทันใจ
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight font-semibold">
             ครัวตามสั่ง
           </h1>
-          <p className="text-amber-100 text-sm sm:text-base leading-relaxed">
-            เลือกเมนูจานโปรด ปรุงสดใหม่ทุกจาน สั่งง่ายไม่ต้องยืนรอคิวนาน พร้อมติดตามสถานะได้ทันที
+          <p className="text-gray-200 text-sm sm:text-base leading-relaxed">
+            เลือกเมนูจานโปรด สั่งง่ายไม่ต้องยืนรอคิวนาน พร้อมติดตามสถานะได้ทันที
           </p>
         </div>
 
@@ -279,7 +279,7 @@ export default function CustomerMenuPage() {
             <span className="text-2xl">🛒</span>
             <div>
               <p className="text-xs text-stone-500 font-semibold">ในตะกร้าของคุณ</p>
-              <p className="text-base font-bold text-amber-700">
+              <p className="text-base font-bold text-red-800">
                 {totalItemCount} รายการ · {formatMoney(totalPrice)}
               </p>
             </div>
@@ -303,7 +303,7 @@ export default function CustomerMenuPage() {
                 onClick={() => setSelectedCategory(null)}
                 className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
                   selectedCategory === null
-                    ? "bg-amber-600 text-white shadow-md shadow-amber-600/20"
+                    ? "bg-red-800 text-white shadow-md shadow-red-600/20"
                     : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
                 }`}
               >
@@ -318,7 +318,7 @@ export default function CustomerMenuPage() {
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
                       selectedCategory === cat.id
-                        ? "bg-amber-600 text-white shadow-md shadow-amber-600/20"
+                        ? "bg-red-800 text-white shadow-md shadow-red-600/20"
                         : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
                     }`}
                   >
@@ -350,10 +350,10 @@ export default function CustomerMenuPage() {
                         <span className="text-xs font-semibold px-2 py-0.5 bg-stone-100 text-stone-600 rounded-md">
                           {food.categoryName}
                         </span>
-                        <h3 className="font-bold text-base text-stone-900 group-hover:text-amber-600 transition-colors">
+                        <h3 className="font-bold text-base text-stone-900 group-hover:text-red-800 transition-colors">
                           {food.name}
                         </h3>
-                        <p className="text-lg font-extrabold text-amber-700">
+                        <p className="text-lg font-extrabold text-red-800">
                           {formatMoney(food.price)}
                         </p>
                       </div>
@@ -362,22 +362,22 @@ export default function CustomerMenuPage() {
                     {/* Action Button: Directly on card with immediate feedback! */}
                     <div className="p-4 pt-0">
                       {quantityInCart > 0 ? (
-                        <div className="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl p-1">
+                        <div className="flex items-center justify-between bg-red-50 border border-red-200 rounded-xl p-1">
                           <button
                             type="button"
                             onClick={() => decreaseQuantity(food.id)}
-                            className="w-9 h-9 flex items-center justify-center rounded-lg bg-white text-amber-800 font-bold shadow-xs hover:bg-amber-100 transition active:scale-95"
+                            className="w-9 h-9 flex items-center justify-center rounded-lg bg-white text-red-800 font-bold shadow-xs hover:bg-red-100 transition active:scale-95"
                             aria-label={`ลดจำนวน ${food.name}`}
                           >
                             −
                           </button>
-                          <span className="font-black text-amber-900 text-base px-2">
+                          <span className="font-black text-red-800 text-base px-2">
                             {quantityInCart} ในตะกร้า
                           </span>
                           <button
                             type="button"
                             onClick={() => addToCart(food.id)}
-                            className="w-9 h-9 flex items-center justify-center rounded-lg bg-amber-600 text-white font-bold shadow-xs hover:bg-amber-700 transition active:scale-95"
+                            className="w-9 h-9 flex items-center justify-center rounded-lg bg-red-800 text-white font-bold shadow-xs hover:bg-red-700 transition active:scale-95"
                             aria-label={`เพิ่มจำนวน ${food.name}`}
                           >
                             +
@@ -387,7 +387,7 @@ export default function CustomerMenuPage() {
                         <button
                           type="button"
                           onClick={() => addToCart(food.id)}
-                          className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-stone-900 hover:bg-amber-600 text-white transition-colors flex items-center justify-center gap-2 active:scale-98"
+                          className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-stone-900 hover:bg-red-800 text-white transition-colors flex items-center justify-center gap-2 active:scale-98"
                         >
                           <span>+</span>
                           <span>เพิ่มลงตะกร้า</span>
@@ -408,7 +408,7 @@ export default function CustomerMenuPage() {
               <span>🛒</span>
               <span>ตะกร้าของคุณ</span>
             </h2>
-            <span className="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">
+            <span className="text-xs font-bold px-2.5 py-1 bg-red-100 text-red-800 rounded-full border border-red-200">
               {totalItemCount} รายการ
             </span>
           </div>
@@ -471,7 +471,7 @@ export default function CustomerMenuPage() {
               <div className="pt-4 border-t border-stone-200 space-y-1.5 text-sm">
                 <div className="flex justify-between font-extrabold text-lg text-stone-900 pt-2 border-t border-stone-100">
                   <span>ยอดรวมทั้งสิ้น</span>
-                  <span className="text-amber-700">{formatMoney(totalPrice)}</span>
+                  <span className="text-red-800">{formatMoney(totalPrice)}</span>
                 </div>
               </div>
 
@@ -487,7 +487,7 @@ export default function CustomerMenuPage() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="เช่น พี่ต้น โต๊ะ 3, คุณก้อง"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm font-medium"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-stone-700 focus:border-stone-500 text-sm font-medium"
                 />
               </div>
 
@@ -495,7 +495,7 @@ export default function CustomerMenuPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 px-4 rounded-xl font-extrabold text-white bg-amber-600 hover:bg-amber-700 transition shadow-md shadow-amber-600/30 disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-4 rounded-xl font-bold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-800/30 disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>
@@ -519,7 +519,7 @@ export default function CustomerMenuPage() {
         <div className="lg:hidden fixed bottom-4 inset-x-4 z-40">
           <div className="bg-stone-900 text-white rounded-2xl p-4 shadow-xl flex items-center justify-between border border-stone-800">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-lg font-bold">
+              <span className="w-10 h-10 rounded-xl bg-red-500 flex items-center justify-center text-lg font-bold">
                 {totalItemCount}
               </span>
               <div>
@@ -530,7 +530,7 @@ export default function CustomerMenuPage() {
             <button
               type="button"
               onClick={() => setIsMobileCartOpen(true)}
-              className="py-2.5 px-5 bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm rounded-xl transition shadow-md"
+              className="py-2.5 px-5 bg-red-800 hover:bg-red-700 text-white font-extrabold text-sm rounded-xl transition shadow-md"
             >
               ดูตะกร้า / สั่งซื้อ
             </button>
@@ -566,7 +566,7 @@ export default function CustomerMenuPage() {
                     <div key={food.id} className="py-3 flex items-center justify-between gap-3">
                       <div>
                         <p className="font-bold text-stone-900 text-sm">{food.name}</p>
-                        <p className="text-xs text-amber-700 font-semibold">
+                        <p className="text-xs text-red-700 font-semibold">
                           {formatMoney(food.price)} × {qty} = {formatMoney(food.price * qty)}
                         </p>
                       </div>
@@ -603,7 +603,7 @@ export default function CustomerMenuPage() {
 
               <div className="pt-3 border-t border-stone-200 flex justify-between font-black text-lg">
                 <span>ยอดรวม</span>
-                <span className="text-amber-700">{formatMoney(totalPrice)}</span>
+                <span className="text-red-700">{formatMoney(totalPrice)}</span>
               </div>
 
               <div className="space-y-1">
@@ -622,7 +622,7 @@ export default function CustomerMenuPage() {
                 type="button"
                 disabled={submitting}
                 onClick={handlePlaceOrder}
-                className="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-extrabold rounded-xl shadow-lg transition"
+                className="w-full py-3.5 bg-red-800 hover:bg-red-700 text-white font-extrabold rounded-xl shadow-lg transition"
               >
                 {submitting ? "กำลังส่งคำสั่งซื้อ..." : `ยืนยันสั่งซื้อ (${formatMoney(totalPrice)})`}
               </button>

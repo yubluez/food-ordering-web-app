@@ -91,7 +91,7 @@ export default function OrderTrackPage({
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3 text-stone-600">
-        <div className="w-10 h-10 border-4 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-4 border-red-700 border-t-transparent rounded-full animate-spin"></div>
         <p className="font-semibold text-base">กำลังตรวจสอบสถานะออเดอร์ #{id}...</p>
       </div>
     );
@@ -109,7 +109,7 @@ export default function OrderTrackPage({
               setLoading(true);
               setRefreshKey((k) => k + 1);
             }}
-            className="py-2.5 px-4 bg-amber-600 text-white font-bold rounded-xl hover:bg-amber-700 transition"
+            className="py-2.5 px-4 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition"
           >
             ลองตรวจสอบอีกครั้ง
           </button>
@@ -129,7 +129,7 @@ export default function OrderTrackPage({
       <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex items-center justify-between border-b border-stone-100 pb-5">
           <div>
-            <span className="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">
+            <span className="text-xs font-bold px-2.5 py-1 bg-red-100 text-red-800 rounded-full">
               ติดตามออเดอร์ออนไลน์
             </span>
             <h1 className="text-2xl sm:text-3xl font-black text-stone-900 mt-2">
@@ -189,14 +189,14 @@ export default function OrderTrackPage({
               const isCurrent = index === currentStepIndex;
 
               let circleColor = "bg-stone-100 text-stone-400 border-stone-200";
-              let textColor = "text-stone-400";
+              let textColor = "text-stone-400 font-semibold";
 
               if (isPast) {
                 circleColor = "bg-emerald-500 text-white border-emerald-500";
-                textColor = "text-emerald-700 font-bold";
+                textColor = "text-emerald-700 font-semibold";
               } else if (isCurrent) {
-                circleColor = "bg-amber-600 text-white border-amber-600 ring-4 ring-amber-100";
-                textColor = "text-amber-800 font-black";
+                circleColor = "bg-red-700 text-white border-red-700 ring-4 ring-red-100";
+                textColor = "text-red-800 font-black";
               }
 
               return (
@@ -240,7 +240,7 @@ export default function OrderTrackPage({
 
           <div className="pt-3 border-t border-stone-200 flex items-center justify-between">
             <span className="font-extrabold text-base text-stone-900">ยอดรวมทั้งสิ้น</span>
-            <span className="text-xl font-black text-amber-700">{formatMoney(order.total)}</span>
+            <span className="text-xl font-black text-red-800">{formatMoney(order.total)}</span>
           </div>
         </div>
 
@@ -259,7 +259,7 @@ export default function OrderTrackPage({
           </button>
           <Link
             href="/"
-            className="flex-1 py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold transition text-sm text-center shadow-xs"
+            className="flex-1 py-3 px-4 rounded-xl bg-red-800 hover:bg-red-700 text-white font-bold transition text-sm text-center shadow-xs"
           >
             สั่งอาหารเพิ่ม
           </Link>

@@ -66,13 +66,13 @@ export default function TrackOrderSearchPage() {
               value={searchId}
               onChange={(e) => setSearchId(e.target.value)}
               placeholder="ระบุหมายเลขออเดอร์ เช่น 1"
-              className="w-full pl-9 pr-4 py-3.5 rounded-2xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-base font-bold text-stone-800"
+              className="w-full pl-9 pr-4 py-3.5 rounded-2xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700 text-base font-bold text-stone-800"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-3.5 px-4 rounded-2xl font-extrabold text-white bg-amber-600 hover:bg-amber-700 transition shadow-md shadow-amber-600/30 text-base"
+            className="w-full py-3.5 px-4 rounded-2xl font-extrabold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-800/30 text-base"
           >
             ค้นหาออเดอร์
           </button>
@@ -95,7 +95,7 @@ export default function TrackOrderSearchPage() {
                 className="py-3 flex items-center justify-between group hover:bg-amber-50/50 -mx-2 px-2 rounded-xl transition"
               >
                 <div>
-                  <p className="font-bold text-stone-900 group-hover:text-amber-600 text-sm">
+                  <p className="font-bold text-stone-900 group-hover:text-red-800 text-sm">
                     ออเดอร์ #{item.orderId} · {item.customerName}
                   </p>
                   <p className="text-xs text-stone-400">
@@ -106,7 +106,7 @@ export default function TrackOrderSearchPage() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-extrabold text-sm text-amber-700">{formatMoney(item.total)}</p>
+                  <p className="font-extrabold text-sm text-red-800">{formatMoney(item.total)}</p>
                   <span className="text-xs text-stone-500 group-hover:underline">ดูสถานะ →</span>
                 </div>
               </Link>
@@ -117,7 +117,7 @@ export default function TrackOrderSearchPage() {
 
       {/* Return to Menu */}
       <div className="text-center">
-        <Link href="/" className="text-sm font-bold text-amber-600 hover:underline">
+        <Link href="/" className="text-sm font-bold text-stone-600 hover:underline">
           ← กลับไปหน้าเลือกเมนูอาหาร
         </Link>
       </div>
