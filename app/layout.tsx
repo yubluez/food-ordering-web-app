@@ -4,7 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 
 const prompt = Prompt({
-  subsets: ["thai"],
+  subsets: ["thai", "latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="th">
-      <body className="min-h-screen flex flex-col bg-stone-50 text-stone-900 antialiased font-sans">
+      <body className={`${prompt.className} min-h-screen flex flex-col bg-stone-50 text-stone-900 antialiased`}>
         {/* Navigation Bar */}
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">

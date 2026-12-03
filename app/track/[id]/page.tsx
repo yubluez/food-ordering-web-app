@@ -38,13 +38,13 @@ export default function OrderTrackPage({
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [lastRefreshed, setLastRefreshed] = useState<Date>(new Date());
-
+  const [lastRefreshed, setLastRefreshed] = useState<Date | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   // ดึงข้อมูลสถานะออเดอร์จาก API GET /api/orders/[id]
   useEffect(() => {
     let isCancelled = false;
+    let isCompleted = false;
 
     async function loadOrderStatus() {
       try {
@@ -58,6 +58,7 @@ export default function OrderTrackPage({
           setOrder(data);
           setError(null);
           setLastRefreshed(new Date());
+          isCompleted = data.status === "completed";
         }
       } catch (err: unknown) {
         if (!isCancelled) {
@@ -77,7 +78,7 @@ export default function OrderTrackPage({
     loadOrderStatus();
 
     const interval = setInterval(() => {
-      if (order?.status !== "completed") {
+      if (!isCompleted) {
         loadOrderStatus();
       }
     }, 5000);
@@ -86,7 +87,7 @@ export default function OrderTrackPage({
       isCancelled = true;
       clearInterval(interval);
     };
-  }, [id, order?.status, refreshKey]);
+  }, [id, refreshKey]);
 
   if (loading) {
     return (
@@ -179,7 +180,7 @@ export default function OrderTrackPage({
           <h2 className="text-sm font-bold text-stone-700 mb-4 flex items-center justify-between">
             <span>สถานะการดำเนินการ</span>
             <span className="text-xs text-stone-400 font-normal">
-              อัปเดตล่าสุด: {lastRefreshed.toLocaleTimeString("th-TH")}
+              อัปเดตล่าสุด: {lastRefreshed ? lastRefreshed.toLocaleTimeString("th-TH") : "-"}
             </span>
           </h2>
 
@@ -187,13 +188,14 @@ export default function OrderTrackPage({
             {statuses.map((step, index) => {
               const isPast = index < currentStepIndex;
               const isCurrent = index === currentStepIndex;
+              const isDone = isPast || (isCurrent && order.status === "completed");
 
               let circleColor = "bg-stone-100 text-stone-400 border-stone-200";
               let textColor = "text-stone-400 font-semibold";
 
-              if (isPast) {
+              if (isDone) {
                 circleColor = "bg-emerald-500 text-white border-emerald-500";
-                textColor = "text-emerald-700 font-semibold";
+                textColor = isCurrent ? "text-emerald-700 font-black" : "text-emerald-700 font-semibold";
               } else if (isCurrent) {
                 circleColor = "bg-red-700 text-white border-red-700 ring-4 ring-red-100";
                 textColor = "text-red-800 font-black";
@@ -204,7 +206,7 @@ export default function OrderTrackPage({
                   <div
                     className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all ${circleColor}`}
                   >
-                    {isPast ? "✓" : index + 1}
+                    {isDone ? "✓" : index + 1}
                   </div>
                   <span className={`text-[11px] sm:text-xs leading-tight ${textColor}`}>
                     {statusLabels[step].split(" ")[0]}
