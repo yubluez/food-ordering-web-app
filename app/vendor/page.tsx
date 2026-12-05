@@ -235,7 +235,7 @@ export default function VendorDashboardPage() {
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full py-3.5 px-4 rounded-2xl font-black font-semibold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-600/30 text-sm disabled:opacity-50"
+              className="cursor-pointer disabled:cursor-not-allowed w-full py-3.5 px-4 rounded-2xl font-black font-semibold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-600/30 text-sm disabled:opacity-50"
             >
               {loggingIn ? "กำลังตรวจสอบ..." : "เข้าสู่ระบบร้านค้า"}
             </button>
@@ -263,12 +263,11 @@ export default function VendorDashboardPage() {
           <span className="text-xs font-bold px-2.5 py-1 bg-red-100 text-red-800 rounded-full">
             สำหรับร้านค้า / แม่ค้า
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-stone-900 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-black text-stone-900 mt-2">
             แดชบอร์ดจัดการออเดอร์
           </h1>
-          <p className="text-sm text-stone-500">
-            ระบบจัดลำดับและเปลี่ยนสถานะอาหารตามขั้นตอน (Pending → Preparing →
-            Ready → Completed)
+          <p className="text-sm text-stone-500 mt-2">
+            ระบบจัดลำดับและเปลี่ยนสถานะอาหารตามขั้นตอน
           </p>
         </div>
 
@@ -279,7 +278,7 @@ export default function VendorDashboardPage() {
               setLoading(true);
               setRefreshTrigger((prev) => prev + 1);
             }}
-            className="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm rounded-xl transition flex items-center gap-1.5"
+            className="cursor-pointer px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm rounded-xl transition flex items-center gap-1.5"
           >
             <span>🔄</span>
             <span>รีเฟรช</span>
@@ -289,14 +288,14 @@ export default function VendorDashboardPage() {
               type="checkbox"
               checked={autoRefresh}
               onChange={(e) => setAutoRefresh(e.target.checked)}
-              className="accent-red-700 rounded"
+              className="cursor-pointer accent-red-700 rounded"
             />
             <span>อัปเดตอัตโนมัติ (6s)</span>
           </label>
           <button
             type="button"
             onClick={handleLogout}
-            className="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs rounded-xl border border-red-200 transition"
+            className="cursor-pointer px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs rounded-xl border border-red-200 transition"
           >
             ออกจากระบบ
           </button>
@@ -309,7 +308,7 @@ export default function VendorDashboardPage() {
         <button
           type="button"
           onClick={() => setCurrentFilter("all")}
-          className={`p-4 rounded-2xl border text-left transition-all ${
+          className={`cursor-pointer p-4 rounded-2xl border text-left transition-all ${
             currentFilter === "all"
               ? "bg-stone-900 text-white border-stone-900 shadow-md scale-[1.02]"
               : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
@@ -323,7 +322,7 @@ export default function VendorDashboardPage() {
         <button
           type="button"
           onClick={() => setCurrentFilter("pending")}
-          className={`p-4 rounded-2xl border text-left transition-all ${
+          className={`cursor-pointer p-4 rounded-2xl border text-left transition-all ${
             currentFilter === "pending"
               ? "bg-amber-600 text-white border-amber-600 shadow-md scale-[1.02]"
               : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
@@ -343,7 +342,7 @@ export default function VendorDashboardPage() {
         <button
           type="button"
           onClick={() => setCurrentFilter("preparing")}
-          className={`p-4 rounded-2xl border text-left transition-all ${
+          className={`cursor-pointer p-4 rounded-2xl border text-left transition-all ${
             currentFilter === "preparing"
               ? "bg-blue-600 text-white border-blue-600 shadow-md scale-[1.02]"
               : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
@@ -363,7 +362,7 @@ export default function VendorDashboardPage() {
         <button
           type="button"
           onClick={() => setCurrentFilter("ready")}
-          className={`p-4 rounded-2xl border text-left transition-all ${
+          className={`cursor-pointer p-4 rounded-2xl border text-left transition-all ${
             currentFilter === "ready"
               ? "bg-emerald-600 text-white border-emerald-600 shadow-md scale-[1.02]"
               : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
@@ -383,7 +382,7 @@ export default function VendorDashboardPage() {
         <button
           type="button"
           onClick={() => setCurrentFilter("completed")}
-          className={`p-4 rounded-2xl border text-left transition-all col-span-2 sm:col-span-1 ${
+          className={`cursor-pointer p-4 rounded-2xl border text-left transition-all col-span-2 sm:col-span-1 ${
             currentFilter === "completed"
               ? "bg-stone-600 text-white border-stone-600 shadow-md scale-[1.02]"
               : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
@@ -405,11 +404,11 @@ export default function VendorDashboardPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-stone-900">
             รายการออเดอร์ ({orders.length} รายการ)
-            {currentFilter !== "all" && (
+            {/* {currentFilter !== "all" && (
               <span className="text-sm font-normal text-stone-500 ml-2">
                 · กรองเฉพาะ: {statusLabels[currentFilter as OrderStatus]}
               </span>
-            )}
+            )} */}
           </h2>
           <span className="text-xs text-stone-400">
             อัปเดตล่าสุด: {lastUpdated.toLocaleTimeString("th-TH")}
@@ -442,20 +441,20 @@ export default function VendorDashboardPage() {
               return (
                 <div
                   key={order.id}
-                  className={`bg-white rounded-3xl border p-5 shadow-xs flex flex-col justify-between transition-all ${
+                  className={`bg-white rounded-3xl border p-5 shadow-xs hover:shadow-md flex flex-col justify-between transition-all ${
                     order.status === "ready"
                       ? "border-emerald-300 ring-2 ring-emerald-100"
                       : order.status === "preparing"
-                        ? "border-blue-200"
-                        : "border-stone-200"
+                        ? "border-blue-200 hover:border-blue-300"
+                        : "border-stone-200 hover:border-red-300"
                   }`}
                 >
-                  <div className="space-y-4">
+                  <Link href={`/vendor/${order.id}`} className="block space-y-4 group">
                     {/* Card Header: Order ID & Status Badge */}
                     <div className="flex items-start justify-between gap-2 border-b border-stone-100 pb-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xl font-black text-stone-900">
+                          <span className="text-xl font-black text-stone-900 group-hover:text-red-800 transition-colors">
                             #{order.id}
                           </span>
                           <span
@@ -471,17 +470,19 @@ export default function VendorDashboardPage() {
                         </p>
                       </div>
 
-                      <span className="text-xs text-stone-400">
-                        {order.createTime
-                          ? new Date(order.createTime).toLocaleTimeString(
-                              "th-TH",
-                              {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              },
-                            )
-                          : "-"}
-                      </span>
+                      <div className="text-right">
+                        <span className="text-xs text-stone-400 block">
+                          {order.createTime
+                            ? new Date(order.createTime).toLocaleTimeString(
+                                "th-TH",
+                                {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                },
+                              )
+                            : "-"}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Items List */}
@@ -518,7 +519,7 @@ export default function VendorDashboardPage() {
                         {formatMoney(order.total)}
                       </span>
                     </div>
-                  </div>
+                  </Link>
 
                   {/* Workflow Action Button (Pending -> Preparing -> Ready -> Completed) */}
                   <div className="pt-4 mt-3 border-t border-stone-100">
@@ -529,7 +530,7 @@ export default function VendorDashboardPage() {
                         onClick={() =>
                           handleAdvanceStatus(order.id, order.status)
                         }
-                        className={`w-full py-3 px-4 rounded-xl font-black font-bold text-sm text-white transition shadow-sm active:scale-98 flex items-center justify-center gap-2 ${
+                        className={`cursor-pointer disabled:cursor-not-allowed w-full py-3 px-4 rounded-xl font-black font-bold text-sm text-white transition shadow-sm active:scale-98 flex items-center justify-center gap-2 ${
                           order.status === "pending"
                             ? "bg-blue-600 hover:bg-blue-700"
                             : order.status === "preparing"

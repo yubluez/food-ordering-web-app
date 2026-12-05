@@ -176,7 +176,7 @@ export default function TrackOrderSearchPage() {
 
           <button
             type="submit"
-            className="w-full py-3.5 px-4 rounded-2xl font-extrabold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-800/30 text-base"
+            className="cursor-pointer w-full py-3.5 px-4 rounded-2xl font-extrabold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-800/30 text-base"
           >
             ค้นหาออเดอร์
           </button>
@@ -241,7 +241,7 @@ export default function TrackOrderSearchPage() {
             <button
               type="button"
               onClick={clearCompletedOrders}
-              className="text-xs font-semibold text-stone-500 hover:text-red-700 hover:underline transition"
+              className="cursor-pointer text-xs font-semibold text-stone-500 hover:text-red-700 hover:underline transition"
             >
               ล้างประวัติ
             </button>

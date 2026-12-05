@@ -249,7 +249,7 @@ export default function CustomerMenuPage() {
         <p className="text-sm mb-4">{error}</p>
         <button
           onClick={() => setRetryCount((c) => c + 1)}
-          className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-5 rounded-xl transition"
+          className="cursor-pointer bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-5 rounded-xl transition"
         >
           ลองใหม่อีกครั้ง
         </button>
@@ -301,7 +301,7 @@ export default function CustomerMenuPage() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory(null)}
-                className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
+                className={`cursor-pointer px-4 py-2 rounded-xl text-sm font-bold transition-all ${
                   selectedCategory === null
                     ? "bg-red-800 text-white shadow-md shadow-red-600/20"
                     : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
@@ -316,7 +316,7 @@ export default function CustomerMenuPage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
+                    className={`cursor-pointer px-4 py-2 rounded-xl text-sm font-bold transition-all ${
                       selectedCategory === cat.id
                         ? "bg-red-800 text-white shadow-md shadow-red-600/20"
                         : "bg-white text-stone-700 hover:bg-stone-100 border border-stone-200"
@@ -366,7 +366,7 @@ export default function CustomerMenuPage() {
                           <button
                             type="button"
                             onClick={() => decreaseQuantity(food.id)}
-                            className="w-9 h-9 flex items-center justify-center rounded-lg bg-white text-red-800 font-bold shadow-xs hover:bg-red-100 transition active:scale-95"
+                            className="cursor-pointer w-9 h-9 flex items-center justify-center rounded-lg bg-white text-red-800 font-bold shadow-xs hover:bg-red-100 transition active:scale-95"
                             aria-label={`ลดจำนวน ${food.name}`}
                           >
                             −
@@ -377,7 +377,7 @@ export default function CustomerMenuPage() {
                           <button
                             type="button"
                             onClick={() => addToCart(food.id)}
-                            className="w-9 h-9 flex items-center justify-center rounded-lg bg-red-800 text-white font-bold shadow-xs hover:bg-red-700 transition active:scale-95"
+                            className="cursor-pointer w-9 h-9 flex items-center justify-center rounded-lg bg-red-800 text-white font-bold shadow-xs hover:bg-red-700 transition active:scale-95"
                             aria-label={`เพิ่มจำนวน ${food.name}`}
                           >
                             +
@@ -387,7 +387,7 @@ export default function CustomerMenuPage() {
                         <button
                           type="button"
                           onClick={() => addToCart(food.id)}
-                          className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-stone-900 hover:bg-red-800 text-white transition-colors flex items-center justify-center gap-2 active:scale-98"
+                          className="cursor-pointer w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-stone-900 hover:bg-red-800 text-white transition-colors flex items-center justify-center gap-2 active:scale-98"
                         >
                           <span>+</span>
                           <span>เพิ่มลงตะกร้า</span>
@@ -440,7 +440,7 @@ export default function CustomerMenuPage() {
                           <button
                             type="button"
                             onClick={() => decreaseQuantity(food.id)}
-                            className="w-7 h-7 flex items-center justify-center text-stone-700 hover:bg-stone-200 text-sm font-bold"
+                            className="cursor-pointer w-7 h-7 flex items-center justify-center text-stone-700 hover:bg-stone-200 text-sm font-bold"
                           >
                             −
                           </button>
@@ -448,7 +448,7 @@ export default function CustomerMenuPage() {
                           <button
                             type="button"
                             onClick={() => addToCart(food.id)}
-                            className="w-7 h-7 flex items-center justify-center text-stone-700 hover:bg-stone-200 text-sm font-bold"
+                            className="cursor-pointer w-7 h-7 flex items-center justify-center text-stone-700 hover:bg-stone-200 text-sm font-bold"
                           >
                             +
                           </button>
@@ -456,7 +456,7 @@ export default function CustomerMenuPage() {
                         <button
                           type="button"
                           onClick={() => removeFromCart(food.id)}
-                          className="text-stone-400 hover:text-red-600 p-1 text-sm transition"
+                          className="cursor-pointer text-stone-400 hover:text-red-600 p-1 text-sm transition"
                           title="ลบรายการนี้"
                         >
                           ✕
@@ -495,7 +495,7 @@ export default function CustomerMenuPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 px-4 rounded-xl font-bold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-800/30 disabled:opacity-50 flex items-center justify-center gap-2"
+                className="cursor-pointer disabled:cursor-not-allowed w-full py-3.5 px-4 rounded-xl font-bold text-white bg-red-800 hover:bg-red-700 transition shadow-md shadow-red-800/30 disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>
@@ -505,7 +505,6 @@ export default function CustomerMenuPage() {
                 ) : (
                   <>
                     <span>ยืนยันคำสั่งซื้อ</span>
-                    <span>→</span>
                   </>
                 )}
               </button>
@@ -530,7 +529,7 @@ export default function CustomerMenuPage() {
             <button
               type="button"
               onClick={() => setIsMobileCartOpen(true)}
-              className="py-2.5 px-5 bg-red-800 hover:bg-red-700 text-white font-extrabold text-sm rounded-xl transition shadow-md"
+              className="cursor-pointer py-2.5 px-5 bg-red-800 hover:bg-red-700 text-white font-extrabold text-sm rounded-xl transition shadow-md"
             >
               ดูตะกร้า / สั่งซื้อ
             </button>
@@ -551,7 +550,7 @@ export default function CustomerMenuPage() {
               <button
                 type="button"
                 onClick={() => setIsMobileCartOpen(false)}
-                className="w-8 h-8 rounded-full bg-stone-200 flex items-center justify-center font-bold text-stone-600 hover:bg-stone-300"
+                className="cursor-pointer w-8 h-8 rounded-full bg-stone-200 flex items-center justify-center font-bold text-stone-600 hover:bg-stone-300"
               >
                 ✕
               </button>
@@ -575,7 +574,7 @@ export default function CustomerMenuPage() {
                           <button
                             type="button"
                             onClick={() => decreaseQuantity(food.id)}
-                            className="w-8 h-8 flex items-center justify-center font-bold text-stone-700"
+                            className="cursor-pointer w-8 h-8 flex items-center justify-center font-bold text-stone-700"
                           >
                             −
                           </button>
@@ -583,7 +582,7 @@ export default function CustomerMenuPage() {
                           <button
                             type="button"
                             onClick={() => addToCart(food.id)}
-                            className="w-8 h-8 flex items-center justify-center font-bold text-stone-700"
+                            className="cursor-pointer w-8 h-8 flex items-center justify-center font-bold text-stone-700"
                           >
                             +
                           </button>
@@ -591,7 +590,7 @@ export default function CustomerMenuPage() {
                         <button
                           type="button"
                           onClick={() => removeFromCart(food.id)}
-                          className="text-stone-400 hover:text-red-500 p-1"
+                          className="cursor-pointer text-stone-400 hover:text-red-500 p-1"
                         >
                           ✕
                         </button>
@@ -622,7 +621,7 @@ export default function CustomerMenuPage() {
                 type="button"
                 disabled={submitting}
                 onClick={handlePlaceOrder}
-                className="w-full py-3.5 bg-red-800 hover:bg-red-700 text-white font-extrabold rounded-xl shadow-lg transition"
+                className="cursor-pointer disabled:cursor-not-allowed w-full py-3.5 bg-red-800 hover:bg-red-700 text-white font-extrabold rounded-xl shadow-lg transition"
               >
                 {submitting ? "กำลังส่งคำสั่งซื้อ..." : `ยืนยันสั่งซื้อ (${formatMoney(totalPrice)})`}
               </button>

@@ -110,7 +110,7 @@ export default function OrderTrackPage({
               setLoading(true);
               setRefreshKey((k) => k + 1);
             }}
-            className="py-2.5 px-4 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition"
+            className="cursor-pointer py-2.5 px-4 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition"
           >
             ลองตรวจสอบอีกครั้ง
           </button>
@@ -254,7 +254,7 @@ export default function OrderTrackPage({
               setLoading(true);
               setRefreshKey((k) => k + 1);
             }}
-            className="flex-1 py-3 px-4 rounded-xl border border-stone-300 font-bold text-stone-700 hover:bg-stone-100 transition text-sm flex items-center justify-center gap-2"
+            className="cursor-pointer flex-1 py-3 px-4 rounded-xl border border-stone-300 font-bold text-stone-700 hover:bg-stone-100 transition text-sm flex items-center justify-center gap-2"
           >
             <span>🔄</span>
             <span>รีเฟรชสถานะ</span>
