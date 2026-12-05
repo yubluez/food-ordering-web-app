@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { RefreshCw } from "lucide-react";
 import {
   formatMoney,
   statusLabels,
@@ -10,6 +11,7 @@ import {
   nextActionLabels,
   type OrderStatus,
 } from "@/lib/orders";
+import { appSwal } from "@/lib/swal";
 
 type OrderItem = {
   id: number;
@@ -178,11 +180,12 @@ export default function VendorDashboardPage() {
       // สั่งรีเฟรชข้อมูลทันที
       setRefreshTrigger((prev) => prev + 1);
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        alert(`เปลี่ยนสถานะไม่สำเร็จ: ${err.message}`);
-      } else {
-        alert("เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ");
-      }
+      await appSwal.fire({
+        icon: "error",
+        title: "เปลี่ยนสถานะไม่สำเร็จ",
+        text:
+          err instanceof Error ? err.message : "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ",
+      });
     } finally {
       setUpdatingId(null);
     }
@@ -272,17 +275,6 @@ export default function VendorDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              setLoading(true);
-              setRefreshTrigger((prev) => prev + 1);
-            }}
-            className="cursor-pointer px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm rounded-xl transition flex items-center gap-1.5"
-          >
-            <span>🔄</span>
-            <span>รีเฟรช</span>
-          </button>
           <label className="flex items-center gap-2 text-xs font-semibold text-stone-600 cursor-pointer bg-stone-50 border border-stone-200 px-3 py-2 rounded-xl">
             <input
               type="checkbox"
@@ -292,6 +284,17 @@ export default function VendorDashboardPage() {
             />
             <span>อัปเดตอัตโนมัติ (6s)</span>
           </label>
+          <button
+            type="button"
+            onClick={() => {
+              setLoading(true);
+              setRefreshTrigger((prev) => prev + 1);
+            }}
+            className="cursor-pointer px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm rounded-xl transition flex items-center gap-1.5"
+          >
+            <RefreshCw className="w-4 h-4" />
+            <span>รีเฟรช</span>
+          </button>
           <button
             type="button"
             onClick={handleLogout}
@@ -449,7 +452,10 @@ export default function VendorDashboardPage() {
                         : "border-stone-200 hover:border-red-300"
                   }`}
                 >
-                  <Link href={`/vendor/${order.id}`} className="block space-y-4 group">
+                  <Link
+                    href={`/vendor/${order.id}`}
+                    className="block space-y-4 group"
+                  >
                     {/* Card Header: Order ID & Status Badge */}
                     <div className="flex items-start justify-between gap-2 border-b border-stone-100 pb-3">
                       <div>

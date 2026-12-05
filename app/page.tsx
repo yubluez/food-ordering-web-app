@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { formatMoney } from "@/lib/orders";
+import { appSwal } from "@/lib/swal";
 
 type Food = {
   id: number;
@@ -148,12 +149,20 @@ export default function CustomerMenuPage() {
     e.preventDefault();
 
     if (!customerName.trim()) {
-      alert("กรุณากรอกชื่อลูกค้าสำหรับเรียกรับอาหาร");
+      await appSwal.fire({
+        icon: "warning",
+        title: "กรุณากรอกชื่อ",
+        text: "กรุณากรอกชื่อลูกค้าสำหรับเรียกรับอาหาร",
+      });
       return;
     }
 
     if (selectedFoods.length === 0) {
-      alert("กรุณาเลือกรายการอาหารลงในตะกร้าก่อนยืนยันคำสั่งซื้อ");
+      await appSwal.fire({
+        icon: "warning",
+        title: "ตะกร้ายังว่างอยู่",
+        text: "กรุณาเลือกรายการอาหารลงในตะกร้าก่อนยืนยันคำสั่งซื้อ",
+      });
       return;
     }
 
@@ -196,7 +205,12 @@ export default function CustomerMenuPage() {
         // ignore localStorage error
       }
 
-      alert(`🎉 สั่งอาหารสำเร็จ!\nหมายเลขออเดอร์ของคุณคือ: #${data.orderId}\nกรุณารอสักครู่เพื่อติดตามสถานะอาหาร`);
+      await appSwal.fire({
+        icon: "success",
+        title: "สั่งอาหารสำเร็จ!",
+        html: `<p class="text-stone-600">หมายเลขออเดอร์ของคุณคือ <strong class="text-red-800 text-lg">#${Number(data.orderId)}</strong></p><p class="text-xs text-stone-500 mt-1">กรุณารอสักครู่เพื่อติดตามสถานะอาหาร</p>`,
+        confirmButtonText: "ติดตามสถานะออเดอร์",
+      });
 
       // ล้างตะกร้าและนำทางไปยังหน้าติดตามสถานะ
       setCart({});
@@ -204,7 +218,11 @@ export default function CustomerMenuPage() {
       setIsMobileCartOpen(false);
       router.push(`/track/${data.orderId}`);
     } catch (err) {
-      alert(`สั่งอาหารไม่สำเร็จ: ${err}`);
+      await appSwal.fire({
+        icon: "error",
+        title: "สั่งอาหารไม่สำเร็จ",
+        text: err instanceof Error ? err.message : String(err),
+      });
     } finally {
       setSubmitting(false);
     }

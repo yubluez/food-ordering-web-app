@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
 import {
   formatMoney,
   statusLabels,
   statusBadgeClasses,
   type OrderStatus,
 } from "@/lib/orders";
+import { appSwal } from "@/lib/swal";
 
 type StoredOrder = {
   orderId: number;
@@ -115,11 +117,15 @@ export default function TrackOrderSearchPage() {
     };
   }, []);
 
-  function handleSearch(e: React.FormEvent) {
+  async function handleSearch(e: React.FormEvent) {
     e.preventDefault();
     const cleanId = searchId.trim().replace("#", "");
     if (!cleanId || isNaN(Number(cleanId))) {
-      alert("กรุณาระบุหมายเลขออเดอร์เป็นตัวเลข เช่น 1, 2, 3");
+      await appSwal.fire({
+        icon: "warning",
+        title: "หมายเลขออเดอร์ไม่ถูกต้อง",
+        text: "กรุณาระบุหมายเลขออเดอร์เป็นตัวเลข เช่น 1, 2, 3",
+      });
       return;
     }
     router.push(`/track/${cleanId}`);
@@ -149,7 +155,9 @@ export default function TrackOrderSearchPage() {
       {/* Search Box */}
       <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-5">
         <div className="text-center space-y-2">
-          <span className="text-4xl block">🔍</span>
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-red-800 flex items-center justify-center">
+            <Search className="w-7 h-7" />
+          </div>
           <h1 className="text-2xl sm:text-3xl font-black text-stone-900">
             ติดตามสถานะออเดอร์
           </h1>
@@ -272,7 +280,7 @@ export default function TrackOrderSearchPage() {
                 </div>
                 <div className="text-right shrink-0">
                   <p className="font-bold text-sm text-stone-600">{formatMoney(item.total)}</p>
-                  <span className="text-xs text-stone-400 group-hover:underline">ดูใบเสร็จ →</span>
+                  <span className="text-xs text-stone-400 group-hover:underline">ดูใบเสร็จ &gt;</span>
                 </div>
               </Link>
             ))}

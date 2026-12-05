@@ -8,8 +8,10 @@ import {
   statusLabels,
   nextStatusMap,
   nextActionLabels,
+  getStepVisual,
   type OrderStatus,
 } from "@/lib/orders";
+import { appSwal } from "@/lib/swal";
 
 type OrderItem = {
   id: number;
@@ -166,7 +168,11 @@ export default function VendorOrderDetailPage({
       setLastRefreshed(new Date());
       setRefreshKey((k) => k + 1);
     } catch (err: unknown) {
-      alert(err instanceof Error ? `เปลี่ยนสถานะไม่สำเร็จ: ${err.message}` : "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ");
+      await appSwal.fire({
+        icon: "error",
+        title: "เปลี่ยนสถานะไม่สำเร็จ",
+        text: err instanceof Error ? err.message : "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ",
+      });
     } finally {
       setUpdating(false);
     }
@@ -308,7 +314,17 @@ export default function VendorOrderDetailPage({
           </div>
         </div>
 
-        {/* Status Banner when Completed */}
+        {/* Status Banners when Ready or Completed */}
+        {order.status === "ready" && (
+          <div className="bg-emerald-50 border-2 border-emerald-400 text-emerald-900 p-4 rounded-2xl flex items-center gap-3">
+            <span className="text-3xl">🔔</span>
+            <div>
+              <p className="font-extrabold text-base">อาหารพร้อมเสิร์ฟแล้ว — รอลูกค้ามารับ</p>
+              <p className="text-xs text-emerald-800">เมื่อลูกค้ามารับอาหารแล้ว ให้กดปุ่มส่งมอบอาหารด้านล่างได้เลยครับ</p>
+            </div>
+          </div>
+        )}
+
         {order.status === "completed" && (
           <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 rounded-2xl flex items-center gap-3">
             <span className="text-3xl">✅</span>
@@ -330,29 +346,16 @@ export default function VendorOrderDetailPage({
 
           <div className="grid grid-cols-4 gap-2 text-center">
             {statuses.map((step, index) => {
-              const isPast = index < currentStepIndex;
-              const isCurrent = index === currentStepIndex;
-              const isDone = isPast || (isCurrent && order.status === "completed");
-
-              let circleColor = "bg-stone-100 text-stone-400 border-stone-200";
-              let textColor = "text-stone-400 font-semibold";
-
-              if (isDone) {
-                circleColor = "bg-emerald-500 text-white border-emerald-500";
-                textColor = isCurrent ? "text-emerald-700 font-black" : "text-emerald-700 font-semibold";
-              } else if (isCurrent) {
-                circleColor = "bg-red-700 text-white border-red-700 ring-4 ring-red-100";
-                textColor = "text-red-800 font-black";
-              }
+              const visual = getStepVisual(index, currentStepIndex, order.status);
 
               return (
                 <div key={step} className="flex flex-col items-center space-y-1.5">
                   <div
-                    className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all ${circleColor}`}
+                    className={`w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all ${visual.circleClass}`}
                   >
-                    {isDone ? "✓" : index + 1}
+                    {visual.symbol}
                   </div>
-                  <span className={`text-[11px] sm:text-xs leading-tight ${textColor}`}>
+                  <span className={`text-[11px] sm:text-xs leading-tight ${visual.textClass}`}>
                     {statusLabels[step].split(" ")[0]}
                   </span>
                 </div>

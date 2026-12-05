@@ -29,6 +29,51 @@ export const nextActionLabels: Record<OrderStatus, string> = {
   completed: "เสร็จสิ้นแล้ว",
 };
 
+export function getStepVisual(
+  index: number,
+  currentStepIndex: number,
+  currentStatus: OrderStatus,
+) {
+  const isPast = index < currentStepIndex;
+  const isCurrent = index === currentStepIndex;
+
+  if (isPast || (isCurrent && currentStatus === "completed")) {
+    return {
+      circleClass: "bg-emerald-500 text-white border-emerald-500",
+      textClass: isCurrent ? "text-emerald-700 font-black" : "text-emerald-700 font-semibold",
+      symbol: "✓",
+    };
+  }
+
+  if (isCurrent) {
+    if (currentStatus === "ready") {
+      return {
+        circleClass: "bg-emerald-500 text-white border-emerald-500 ring-4 ring-emerald-200",
+        textClass: "text-emerald-700 font-black",
+        symbol: "✓",
+      };
+    }
+    if (currentStatus === "preparing") {
+      return {
+        circleClass: "bg-blue-600 text-white border-blue-600 ring-4 ring-blue-100",
+        textClass: "text-blue-700 font-black",
+        symbol: String(index + 1),
+      };
+    }
+    return {
+      circleClass: "bg-amber-500 text-white border-amber-500 ring-4 ring-amber-100",
+      textClass: "text-amber-700 font-black",
+      symbol: String(index + 1),
+    };
+  }
+
+  return {
+    circleClass: "bg-stone-100 text-stone-400 border-stone-200",
+    textClass: "text-stone-400 font-semibold",
+    symbol: String(index + 1),
+  };
+}
+
 export function formatMoney(amount: number | string): string {
   const num = typeof amount === "string" ? parseFloat(amount) : amount;
   return new Intl.NumberFormat("th-TH", {

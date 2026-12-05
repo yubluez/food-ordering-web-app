@@ -12,9 +12,11 @@
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.0",
     "dotenv": "^18.0.10",
+    "lucide-react": "^1.88.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sweetalert2": "^11.26.26"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
