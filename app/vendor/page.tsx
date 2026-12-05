@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { RefreshCw } from "lucide-react";
+import { LogOut, RefreshCw } from "lucide-react";
 import {
   formatMoney,
   statusLabels,
@@ -293,14 +293,13 @@ export default function VendorDashboardPage() {
             className="cursor-pointer px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm rounded-xl transition flex items-center gap-1.5"
           >
             <RefreshCw className="w-4 h-4" />
-            <span>รีเฟรช</span>
           </button>
           <button
             type="button"
             onClick={handleLogout}
             className="cursor-pointer px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs rounded-xl border border-red-200 transition"
           >
-            ออกจากระบบ
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
       </div>
